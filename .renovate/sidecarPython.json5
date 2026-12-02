@@ -2,6 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   // Python sidecars on top of sidecarBase. The dockerfile rule is a no-op in
   // repos that ship no image, so nats-bridge-core can extend this unchanged.
+  "customManagers": [
+    {
+      // A test container pins its image as NAME_IMAGE = "image:tag", so the test follows what lares deploys
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)tests/.+\\.py$/"],
+      "matchStrings": ["_IMAGE = \"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "docker",
+    },
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"],
@@ -18,6 +27,12 @@
       "matchDepNames": ["!python"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "python deps (non-major)",
+    },
+    {
+      // Tags are PostgreSQL plus TimescaleDB (18.7-ts2.26-tk), versioned as in lares so the TimescaleDB part counts
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/alexander-zimmermann/cnpg-postgres-timescaledb"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-ts(?<patch>\\d+)\\.(?<build>\\d+)-tk$",
     },
     {
       "matchManagers": ["pre-commit"],

@@ -11,6 +11,8 @@
     // The same auto-merge rules as lares, at this preset's tag
     "./autoMerge.json5",
   ],
+  // Tests pin the images their containers run, and config:recommended would skip tests/
+  "ignorePresets": [":ignoreModulesAndTests"],
   "dependencyDashboard": {
     "title": "Renovate Dashboard 🤖",
   },
