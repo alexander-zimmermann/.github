@@ -62,6 +62,13 @@
       "minimumReleaseAge": "0 days"
     },
     {
+      "description": "Auto-merge test container images (they run only in CI, and CI runs the suite against them)",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["**/tests/**"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
       "description": "Auto-merge pre-commit hooks (they run locally and in lares CI, never in an image)",
       "matchManagers": ["pre-commit"],
       "automerge": true,
