@@ -29,6 +29,12 @@
       "groupName": "python deps (non-major)",
     },
     {
+      // uv learns a new Python only with its own release, so the bump waits until CI can install it
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["python"],
+      "minimumReleaseAge": "7 days",
+    },
+    {
       // Tags are PostgreSQL plus TimescaleDB (18.7-ts2.26-tk), versioned as in lares so the TimescaleDB part counts
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/alexander-zimmermann/cnpg-postgres-timescaledb"],
