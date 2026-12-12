@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  // Every auto-merge rule for lares and the sidecars. GitHub merges once the repo's required check is green.
+  // Auto-merge rules shared by lares and the sidecars; lares adds its own in .renovaterc.json5.
+  // A sidecar merges through GitHub once its required check is green, lares through Renovate once every check and status is.
   // Never a major; only what a check tests or what changes no image and no cluster.
   "packageRules": [
     {
@@ -21,14 +22,8 @@
         "/grafana/",
         "/alloy/",
         "/loki/",
-        // Networking + DNS — mature CNCF projects
-        "/cilium/",
+        // DNS — a mature CNCF project
         "/external-dns/",
-        "/traefik/",
-        // Security/policy/secrets — small, stable, security-relevant
-        "/cert-manager/",
-        "/kyverno/",
-        "/sealed-secrets/",
         // Tiny built-in components
         "/metrics-server/",
         // First-party images (we own the build + CI)

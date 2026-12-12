@@ -27,7 +27,7 @@ uses: alexander-zimmermann/.github/.github/workflows/sidecar-renovate.yaml@<sha>
 "extends": ["github>alexander-zimmermann/.github//.renovate/sidecarBase.json5#v1.0.0"]
 ```
 
-Renovate moves both to the next tag in one PR (group `shared ci`), and `autoMerge.json5` lets GitHub merge it once the repo's required check is green. A preset without `#tag` resolves against `main` on every run and is never bumped. Inside this repo, presets extend each other relatively (`./autoMerge.json5`), so they resolve at the same tag as the preset that extends them.
+Renovate moves both to the next tag in one PR (group `shared ci`), and `autoMerge.json5` lets it merge once the repo's checks are green. A preset without `#tag` resolves against `main` on every run and is never bumped. Inside this repo, presets extend each other relatively (`./autoMerge.json5`), so they resolve at the same tag as the preset that extends them.
 
 ## Releases
 
