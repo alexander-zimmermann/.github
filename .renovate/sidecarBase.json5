@@ -4,7 +4,8 @@
   // repo-specific rules belong in that repo's .renovaterc.json5.
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests",
+    // A full version in the pin comment gives each action update a release date, which minimumReleaseAge needs
+    "helpers:pinGitHubActionDigestsToSemver",
     ":dependencyDashboard",
     ":semanticCommits",
     ":timezone(Europe/Berlin)",
